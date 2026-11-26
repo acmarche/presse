@@ -14,7 +14,6 @@
                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler
                 </button>
                 <form method="post" action="{{ path('presse_destinataire_delete', {'id': destinataire.id}) }}">
-                    <input type="hidden" name="_method" value="POST">
                     <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ destinataire.id) }}">
                     <button type="submit" class="btn btn-danger">Supprimer</button>
                 </form>

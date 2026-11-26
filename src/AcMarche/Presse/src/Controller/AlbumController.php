@@ -132,7 +132,7 @@ class AlbumController extends AbstractController
         );
     }
 
-    #[Route(path: '/{id}', name: 'album_delete', methods: ['DELETE'])]
+    #[Route(path: '/{id}', name: 'album_delete', methods: ['POST'])]
     #[IsGranted('ROLE_PRESSE_ADMIN')]
     public function delete(Request $request, Album $album): RedirectResponse
     {

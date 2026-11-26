@@ -16,10 +16,19 @@ import lgZoom from 'lightgallery/plugins/zoom'
  */
 export default class extends Controller {
     connect() {
-        lightGallery(document.getElementById('lightgallery'), {
+        // Slides are the elements carrying data-src (images only), not the
+        // direct children of the container, which is lightGallery's default.
+        this.gallery = lightGallery(this.element, {
+            selector: '.gallery-item',
             plugins: [lgZoom, lgThumbnail],
             speed: 500,
             licenseKey: '0000-0000-000-0000',
         });
+    }
+
+    disconnect() {
+        // Turbo reconnects the controller on navigation; avoid stacking instances.
+        this.gallery?.destroy();
+        this.gallery = null;
     }
 }

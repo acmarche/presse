@@ -15,9 +15,12 @@
                         </div>
                     {% endif %}
                 </div>
-                <div class="card-body d-flex justify-content-center"
+                {% set isImage = article.fileName is not empty and 'image' in article.mime %}
+                <div class="card-body d-flex justify-content-center{{ isImage ? ' gallery-item' }}"
+                     {% if isImage %}
                      data-src="{{ vich_uploader_asset(article, 'file') }}"
-                     data-sub-html="#caption{{ article.id }}">
+                     data-sub-html="#caption{{ article.id }}"
+                     {% endif %}>
                     {% if article.fileName is defined %}
                         <a href="{{ vich_uploader_asset(article, 'file') }}" title="{{ article.nom }}"
                            class="me-2">

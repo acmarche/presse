@@ -1,0 +1,19 @@
+[Unit]
+Description=Presse Messenger worker (sends press reviews and messages by mail)
+After=network.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+# --time-limit makes the worker exit periodically so long-running memory is freed;
+# Restart=always brings it straight back.
+ExecStart=/usr/bin/php /var/www/presse/bin/console messenger:consume async --time-limit=3600 --env=prod
+Restart=always
+RestartSec=5
+# Gracefully stop the worker after the current message finishes.
+KillSignal=SIGTERM
+TimeoutStopSec=30
+
+[Install]
+WantedBy=multi-user.target

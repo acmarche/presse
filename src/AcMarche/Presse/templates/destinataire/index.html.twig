@@ -1,0 +1,74 @@
+{% extends '@AcMarchePresse/base.html.twig' %}
+
+{% block body %}
+    <div class="card mb-3">
+        <div class="card-header">
+
+            <div class="row">
+                <div class="col-8">
+                    <h3>Liste des {{ destinataires|length }} destinataires</h3>
+                </div>
+                <div class="col-4">
+                    <a class="float-right btn btn-primary" href="{{ path('presse_destinataire_new') }}">
+                        <i class="ti ti-plus"></i> Ajouter</a>
+                </div>
+            </div>
+        </div>
+        <div class="card-body">
+
+            {{ form_start(form) }}
+            {{ form_errors(form) }}
+            <div class="row">
+                <div class="col-3">{{ form_row(form.name) }}</div>
+                <div class="col-3">{{ form_row(form.attachment) }}</div>
+                <div class="col-3">{{ form_row(form.externe) }}</div>
+                <div class="col-3">{{ form_row(form.notification) }}</div>
+            </div>
+            <button class="btn btn-primary" type="submit"><i class="ti ti-device-floppy"></i> Rechercher</button>
+            {{ form_end(form) }}
+
+            <table class="table table-bordered mt-3">
+                <thead>
+                <tr>
+                    <th>Nom</th>
+                    <th>Email</th>
+                    <th>Pièce jointe</th>
+                    <th>Recevoir la revue de presse</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for destinataire in destinataires %}
+                    <tr>
+                        <td>
+                            <a href="{{ path('presse_destinataire_show', {'id': destinataire.id}) }}">
+                                {{ destinataire.nom }} {{ destinataire.prenom }}</a>
+                        </td>
+                        <td>
+                            {{ destinataire.email }}
+                        </td>
+                        <td>
+                            {% if destinataire.attachment %}
+                                Oui
+                            {% else %}
+                                Non
+                            {% endif %}
+                        </td>
+                        <td>
+                            {% if destinataire.notification %}
+                                Oui
+                            {% else %}
+                                Non
+                            {% endif %}
+                        </td>
+                    </tr>
+                {% else %}
+                    <tr>
+                        <td colspan="4">no records found</td>
+                    </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+{% endblock %}

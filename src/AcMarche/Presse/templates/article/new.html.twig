@@ -1,0 +1,22 @@
+{% extends '@AcMarchePresse/base.html.twig' %}
+{% block body %}
+
+    <div class="card mb-3">
+        <div class="card-header">
+            <h3>Nouveaux articles dans {{ album.niceName }}</h3>
+        </div>
+        <div class="card-body">
+            {% for message in app.flashes('dropzone_success') %}
+                <div class="alert alert-success" data-turbo-cache="false">{{ message }}</div>
+            {% endfor %}
+
+            <div class="clearfix mb-3"></div>
+            {{ include('@AcMarchePresse/article/_form.html.twig') }}
+        </div>
+        <div class="card-footer">
+            <a href="{{ path('album_show',{'id': album.id}) }}"><i
+                        class="ti ti-arrow-left"></i> Annuler</a>
+        </div>
+    </div>
+
+{% endblock %}

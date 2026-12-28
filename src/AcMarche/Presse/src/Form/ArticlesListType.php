@@ -8,13 +8,18 @@ use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Length;
+use Symfony\Component\Validator\Constraints\NotBlank;
+use Symfony\Component\Validator\Constraints\NotNull;
 
 class ArticlesListType extends AbstractType
 {
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
         $builder
-            ->add('nom')
+            ->add('nom', null, [
+                'constraints' => [new NotBlank(), new Length(max: 200)],
+            ])
             ->add(
                 'description',
                 TextareaType::class,
@@ -29,6 +34,7 @@ class ArticlesListType extends AbstractType
                 'dateArticle',
                 DateType::class,
                 [
+                    'constraints' => [new NotNull()],
                 ],
             );
     }

@@ -39,7 +39,7 @@ class DestinataireController extends AbstractController
         } else {
             $destinataires = $this->destinataireRepository->getAll();
         }
-        $response = new Response(null, $form->isSubmitted() ? Response::HTTP_ACCEPTED : Response::HTTP_OK);
+        $response = new Response(null, $form->isSubmitted() && !$form->isValid() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK);
 
         return $this->render(
             '@AcMarchePresse/destinataire/index.html.twig',
@@ -66,7 +66,7 @@ class DestinataireController extends AbstractController
             return $this->redirectToRoute('presse_destinataire_index');
         }
 
-        $response = new Response(null, $form->isSubmitted() ? Response::HTTP_ACCEPTED : Response::HTTP_OK);
+        $response = new Response(null, $form->isSubmitted() && !$form->isValid() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK);
 
         return $this->render(
             '@AcMarchePresse/destinataire/new.html.twig',
@@ -110,7 +110,7 @@ class DestinataireController extends AbstractController
             ]);
         }
 
-        $response = new Response(null, $form->isSubmitted() ? Response::HTTP_ACCEPTED : Response::HTTP_OK);
+        $response = new Response(null, $form->isSubmitted() && !$form->isValid() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK);
 
         return $this->render(
             '@AcMarchePresse/destinataire/edit.html.twig',

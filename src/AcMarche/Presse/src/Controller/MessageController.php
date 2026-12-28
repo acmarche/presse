@@ -51,7 +51,7 @@ class MessageController extends AbstractController
             return $this->redirectToRoute('homepage');
         }
 
-        $response = new Response(null, $form->isSubmitted() ? Response::HTTP_ACCEPTED : Response::HTTP_OK);
+        $response = new Response(null, $form->isSubmitted() && !$form->isValid() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK);
 
         return $this->render('@AcMarchePresse/message/index.html.twig', [
             'form' => $form->createView(),

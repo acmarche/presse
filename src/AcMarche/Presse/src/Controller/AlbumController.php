@@ -74,7 +74,7 @@ class AlbumController extends AbstractController
                 'id' => $album->getId(),
             ]);
         }
-        $response = new Response(null, $form->isSubmitted() ? Response::HTTP_ACCEPTED : Response::HTTP_OK);
+        $response = new Response(null, $form->isSubmitted() && !$form->isValid() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK);
 
         return $this->render(
             '@AcMarchePresse/album/new.html.twig',
@@ -120,7 +120,7 @@ class AlbumController extends AbstractController
             ]);
         }
 
-        $response = new Response(null, $form->isSubmitted() ? Response::HTTP_ACCEPTED : Response::HTTP_OK);
+        $response = new Response(null, $form->isSubmitted() && !$form->isValid() ? Response::HTTP_UNPROCESSABLE_ENTITY : Response::HTTP_OK);
 
         return $this->render(
             '@AcMarchePresse/album/edit.html.twig',
